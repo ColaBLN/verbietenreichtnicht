@@ -91,6 +91,9 @@ jobs:
           for n in mail.webclient1.de smtp.webclient1.de imap.webclient1.de mail.verbietenreichtnicht.de; do
             echo "DNS A $n: $(dig +short A $n | tr '\n' ' ')"
           done
+          for ns in netcup.firstns.cc netcup.secondns.at; do
+            echo "DNS AUTH $ns MX: $(dig +short MX verbietenreichtnicht.de @$ns | tr '\n' ' ')  TXT: $(dig +short TXT verbietenreichtnicht.de @$ns | tr '\n' ' ')"
+          done
           echo "DNS PTR 144.76.202.133: $(dig +short -x 144.76.202.133)"
           echo "DNS TXT _dmarc: $(dig +short TXT _dmarc.verbietenreichtnicht.de)"
           exit $fail
