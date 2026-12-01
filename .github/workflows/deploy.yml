@@ -94,6 +94,13 @@ jobs:
           for ns in netcup.firstns.cc netcup.secondns.at; do
             echo "DNS AUTH $ns MX: $(dig +short MX verbietenreichtnicht.de @$ns | tr '\n' ' ')  TXT: $(dig +short TXT verbietenreichtnicht.de @$ns | tr '\n' ' ')"
           done
+          for hp in mail.webclient1.de:993 mail.webclient1.de:465 verbietenreichtnicht.de:993; do
+            h=${hp%:*}
+            out=$(echo | timeout 10 openssl s_client -connect $hp -servername $h -verify_hostname $h 2>&1)
+            echo "ZERT $hp | $(printf '%s' "$out" | grep -m1 'Verify return code') | $(printf '%s' "$out" | openssl x509 -noout -enddate -issuer 2>/dev/null | tr '\n' ' ')"
+          done
+          out=$(echo | timeout 10 openssl s_client -connect mail.webclient1.de:587 -starttls smtp -servername mail.webclient1.de -verify_hostname mail.webclient1.de 2>&1)
+          echo "ZERT mail.webclient1.de:587 | $(printf '%s' "$out" | grep -m1 'Verify return code') | $(printf '%s' "$out" | openssl x509 -noout -enddate 2>/dev/null)"
           echo "DNS PTR 144.76.202.133: $(dig +short -x 144.76.202.133)"
           echo "DNS TXT _dmarc: $(dig +short TXT _dmarc.verbietenreichtnicht.de)"
           exit $fail
