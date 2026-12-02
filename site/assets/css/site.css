@@ -152,26 +152,11 @@ footer.main a:hover{color:var(--accent-text)}
 .toc-mini dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent-text)}
 .toc-mini dd{margin:3px 0 0;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink-soft)}
 
-/* ---- Hauptangebot im Kaufbereich ---- */
-.offer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;
-  margin-top:40px;padding:clamp(28px,4vw,52px);border:1.5px solid var(--ink);border-radius:var(--r-lg);
-  background:#faf2f1;background:color-mix(in srgb,var(--accent) 6%,var(--sheet))}
-.offer-img{margin:0;display:flex;flex-direction:column;align-items:center}
-.offer-img img{display:block;width:100%;max-width:330px;height:auto;filter:drop-shadow(0 26px 28px rgba(0,0,0,.22))}
-.offer-img figcaption{margin-top:14px;font-size:11.5px;color:var(--muted)}
-.offer .kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0}
-.offer .p{font-size:clamp(44px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:12px;font-variant-numeric:tabular-nums}
+/* ---- Haken-Liste im Kaufbereich ---- */
 .offer-points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;max-width:52ch}
 .offer-points li{position:relative;padding-left:30px;font-family:var(--serif);font-size:18px;line-height:1.45;color:var(--ink-soft)}
 .offer-points li::before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--accent);
   border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
-.offer .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
-.offer .textlink{font-size:14px}
-.offer .note{margin:16px 0 0;font-size:13px;color:var(--muted)}
-@media (max-width:760px){
-  .offer{grid-template-columns:1fr;text-align:left}
-  .offer-img img{max-width:230px}
-}
 
 /* ---- Verweis aufs Buch auf Unterseiten ---- */
 .upsell{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -202,6 +187,35 @@ footer.main a:hover{color:var(--accent-text)}
   .pg{flex:0 0 64%;scroll-snap-align:start}
 }
 
+/* ---- Zwei Ausgaben ---- */
+.hero-ctas{gap:12px}
+.hero-more{margin:16px 0 0}
+.editions{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,32px);margin-top:28px;align-items:stretch}
+.edition{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;align-items:start;
+  padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:var(--r-md,18px);background:var(--sheet)}
+.edition-main{border:2px solid var(--accent);background:#faf2f1;background:color-mix(in srgb,var(--accent) 6%,var(--sheet))}
+.ed-img{margin:0;display:flex;flex-direction:column;align-items:center;grid-row:1 / 4}
+.edition .ed-head,.edition .offer-points,.edition>.btn{grid-column:2}
+.edition>.btn{justify-self:start;align-self:end}
+.ed-img img{display:block;width:100%;height:auto}
+.edition-main .ed-img img{border-radius:2px 6px 6px 2px;box-shadow:-8px 14px 28px rgba(0,0,0,.22)}
+.edition:not(.edition-main) .ed-img img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.2))}
+.ed-img figcaption{margin-top:8px;font-size:10.5px;color:var(--muted);text-align:center}
+.edition .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0}
+.edition .p{font-size:clamp(34px,3.6vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.edition .offer-points{margin:18px 0 22px}
+.edition .offer-points li{font-size:16.5px}
+.center-note{margin:18px 0 0;font-size:13px;color:var(--muted)}
+.center-note .textlink{font-size:13px;margin-left:6px}
+@media (max-width:980px){.editions{grid-template-columns:1fr}}
+@media (max-width:520px){
+  .edition{grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto;gap:0 18px;align-items:center}
+  .ed-img{grid-row:auto}
+  .edition .offer-points,.edition>.btn{grid-column:1 / -1}
+  .edition>.btn{justify-self:stretch;justify-content:center}
+  .hero-ctas .btn{flex:1 1 100%;justify-content:center}
+}
+
 /* Ueberzeilen und Textlinks behalten ihre Gestalt auch innerhalb von Lesetext-Bloecken */
 .prose p.eyebrow{font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--accent-text);margin:0 0 16px;max-width:none}
 .prose .textlink{font-family:var(--sans);font-size:14px}
@@ -224,3 +238,11 @@ footer.main a:hover{color:var(--accent-text)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.sheet{max-width:none}nav.main,.hero-ctas,.btn{display:none}}
+
+/* Kaufleiste mit zwei Ausgaben (steht am Ende, damit sie die Grundregeln ueberschreibt) */
+@media (max-width:760px){
+  .buybar{gap:8px;padding:8px;justify-content:stretch}
+  .buybar .btn{flex:1 1 0;justify-content:center;padding:11px 8px;font-size:13.5px}
+  .buybar .btn-ghost{color:var(--sheet);border-color:color-mix(in srgb,var(--sheet) 55%,transparent)}
+}
+.prose .acts + p{margin-top:18px}

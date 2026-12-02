@@ -170,9 +170,10 @@ START = f"""
       die bleibt: War das jetzt richtig?</p>
       <p class="for">Der Wegweiser für Eltern und Lehrkräfte von Kindern zwischen 6 und 12.</p>
       <div class="hero-ctas">
-        <a class="btn btn-accent btn-lg" href="{AMAZON_EB}">E-Book kaufen · {PREIS_EB}</a>
-        <a class="textlink" href="/material/">3 Kopiervorlagen gratis</a>
+        <a class="btn btn-accent btn-lg" href="{AMAZON}">Taschenbuch · {PREIS_TB}</a>
+        <a class="btn btn-ghost btn-lg" href="{AMAZON_EB}">E-Book · {PREIS_EB}</a>
       </div>
+      <p class="hero-more"><a class="textlink" href="/material/">3 Kopiervorlagen gratis als PDF →</a></p>
     </div>
     <div class="hero-cover">
       <img src="assets/img/cover.jpg" width="560" height="784"
@@ -253,35 +254,44 @@ START = f"""
 
   <section class="s" id="kaufen">
     <p class="eyebrow">Jetzt bestellen</p>
-    <h2>Heute Abend anfangen.</h2>
-    <div class="offer">
-      <figure class="offer-img">
-        <picture>
-          <source type="image/webp" sizes="(max-width:760px) 60vw, 340px"
-            srcset="assets/img/kindle-produkt-400.webp 400w, assets/img/kindle-produkt-720.webp 720w">
-          <img src="assets/img/kindle-produkt-400.png" width="400" height="553" loading="lazy"
-            alt="Die Kindle-Ausgabe von „Verbieten reicht nicht“ auf einem E-Book-Reader">
-        </picture>
-        <figcaption>Symbolbild, KI-generiert</figcaption>
-      </figure>
-      <div class="offer-body">
-        <p class="kicker">Kindle-Ausgabe · sofort verfügbar</p>
-        <div class="p">{PREIS_EB}</div>
-        <ul class="offer-points">
-          <li>In Sekunden auf Ihrem Gerät – heute Abend auf dem Sofa, morgen in der Mittagspause.</li>
-          <li>Kein Kindle nötig: Die kostenlose Kindle-App läuft auf Smartphone, Tablet und Computer.</li>
-        </ul>
-        <div class="acts">
-          <a class="btn btn-accent btn-lg" href="{AMAZON_EB}">Bei Amazon kaufen</a>
-          <a class="textlink" href="{AMAZON_EB}">Erst reinlesen ↗</a>
+    <h2>Als Taschenbuch oder E-Book.</h2>
+    <div class="editions">
+      <article class="edition edition-main">
+        <figure class="ed-img"><img src="assets/img/cover.jpg" width="560" height="784" loading="lazy"
+          alt="Das Taschenbuch „Verbieten reicht nicht – Handy weg, und dann?“"></figure>
+        <div class="ed-head">
+          <p class="kicker">Taschenbuch · 200 Seiten</p>
+          <div class="p">{PREIS_TB}</div>
         </div>
-        <p class="note">Kauf und Lieferung laufen über Amazon.</p>
-      </div>
+        <ul class="offer-points">
+            <li>Zum Anstreichen, Einmerken und Weitergeben – im Kollegium oder an andere Eltern.</li>
+            <li>Mit drei Kopiervorlagen im Anhang, direkt zum Kopieren.</li>
+            <li>Ein gutes Geschenk für Lehrkräfte und Elternvertretung.</li>
+          </ul>
+          <a class="btn btn-accent btn-lg" href="{AMAZON}">Taschenbuch bei Amazon</a>
+      </article>
+      <article class="edition">
+        <figure class="ed-img">
+          <picture>
+            <source type="image/webp" sizes="(max-width:760px) 40vw, 220px"
+              srcset="assets/img/kindle-produkt-400.webp 400w, assets/img/kindle-produkt-720.webp 720w">
+            <img src="assets/img/kindle-produkt-400.png" width="400" height="553" loading="lazy"
+              alt="Die Kindle-Ausgabe von „Verbieten reicht nicht“ auf einem E-Book-Reader">
+          </picture>
+          <figcaption>Symbolbild, KI-generiert</figcaption>
+        </figure>
+        <div class="ed-head">
+          <p class="kicker">E-Book · sofort verfügbar</p>
+          <div class="p">{PREIS_EB}</div>
+        </div>
+        <ul class="offer-points">
+            <li>In Sekunden auf Ihrem Gerät – heute Abend auf dem Sofa.</li>
+            <li>Kein Kindle nötig: Die kostenlose Kindle-App läuft auf Smartphone, Tablet und Computer.</li>
+          </ul>
+          <a class="btn btn-ghost btn-lg" href="{AMAZON_EB}">E-Book bei Amazon</a>
+      </article>
     </div>
-    <div class="aside-row">
-      <p><b>Lieber auf Papier?</b> Das Taschenbuch: 200 Seiten, 15 × 21 cm, {PREIS_TB}.</p>
-      <a class="textlink" href="{AMAZON}">Taschenbuch bei Amazon ↗</a>
-    </div>
+    <p class="note center-note">Kauf und Lieferung laufen über Amazon. <a class="textlink" href="{AMAZON_EB}">Erst reinlesen ↗</a></p>
     <div class="aside-row">
       <p><b>Schon gelesen?</b> Eine ehrliche Rezension hilft anderen Eltern bei der Entscheidung.</p>
       <a class="textlink" href="{REVIEW}">Rezension bei Amazon ↗</a>
@@ -332,9 +342,9 @@ START = f"""
         <div class="ans"><p>Nein. Kapitel 12 erklärt Werbung, Datenschutz und künstliche
         Intelligenz so, dass Sie es einem Grundschulkind weitergeben können.</p></div></details>
       <details><summary>E-Book oder Taschenbuch?</summary>
-        <div class="ans"><p>Beide gibt es bei Amazon: das <a href="{AMAZON_EB}">E-Book für {PREIS_EB}</a>,
-        sofort auf dem Gerät, und das <a href="{AMAZON}">Taschenbuch für {PREIS_TB}</a>. Das
-        Taschenbuch lohnt sich, wenn Sie mit Stift arbeiten oder es im Kollegium weitergeben möchten.
+        <div class="ans"><p>Beide gibt es bei Amazon: das <a href="{AMAZON}">Taschenbuch für {PREIS_TB}</a> zum
+        Anstreichen, Kopieren und Weitergeben, und das <a href="{AMAZON_EB}">E-Book für {PREIS_EB}</a>,
+        sofort auf dem Gerät.
         Die drei Kopiervorlagen gibt es zusätzlich <a href="/material/">kostenlos als PDF</a>.</p></div></details>
       <details><summary>Kommen Sie auch an unsere Schule?</summary>
         <div class="ans"><p>Ja, für Elternabende, Fördervereine und Kollegien in Berlin und
@@ -344,8 +354,8 @@ START = f"""
   </section>
 
   <div class="buybar" id="buybar">
-    <span><b>E-Book</b> {PREIS_EB}</span>
-    <a class="btn btn-accent" href="{AMAZON_EB}">Bei Amazon kaufen</a>
+    <a class="btn btn-accent" href="{AMAZON}">Taschenbuch · {PREIS_TB}</a>
+    <a class="btn btn-ghost" href="{AMAZON_EB}">E-Book · {PREIS_EB}</a>
   </div>
   <script>
   (function () {{
@@ -407,15 +417,17 @@ MATERIAL = """
         KI sich irrt. Zugeordnet zum Berliner Basiscurriculum Medienbildung und zu den
         Kompetenzbereichen der Kultusministerkonferenz.</p>
         <div class="acts">
-          <a class="btn btn-accent btn-lg" href="@@AMAZON_EB@@">E-Book kaufen · @@PREIS_EB@@</a>
-          <a class="textlink" href="/">Mehr über das Buch</a>
+          <a class="btn btn-accent btn-lg" href="@@AMAZON@@">Taschenbuch · @@PREIS_TB@@</a>
+          <a class="btn btn-ghost btn-lg" href="@@AMAZON_EB@@">E-Book · @@PREIS_EB@@</a>
         </div>
+        <p><a class="textlink" href="/">Mehr über das Buch</a></p>
       </div>
     </div>
   </section>
 """
 
-MATERIAL = MATERIAL.replace("@@AMAZON_EB@@", AMAZON_EB).replace("@@PREIS_EB@@", PREIS_EB)
+MATERIAL = (MATERIAL.replace("@@AMAZON_EB@@", AMAZON_EB).replace("@@PREIS_EB@@", PREIS_EB)
+            .replace("@@AMAZON@@", AMAZON).replace("@@PREIS_TB@@", PREIS_TB))
 
 # ---------------------------------------------------------------- Vorträge
 VORTRAEGE = f"""
@@ -549,9 +561,10 @@ UEBER = f"""
         was Kinder wirklich mit Medien tun, was Handyverbote leisten – und zwölf Projekte für
         Klassenzimmer und Küchentisch.</p>
         <div class="acts">
-          <a class="btn btn-accent btn-lg" href="{AMAZON_EB}">E-Book kaufen · {PREIS_EB}</a>
-          <a class="textlink" href="/">Mehr über das Buch</a>
+          <a class="btn btn-accent btn-lg" href="{AMAZON}">Taschenbuch · {PREIS_TB}</a>
+          <a class="btn btn-ghost btn-lg" href="{AMAZON_EB}">E-Book · {PREIS_EB}</a>
         </div>
+        <p><a class="textlink" href="/">Mehr über das Buch</a></p>
       </div>
     </div>
   </section>
@@ -672,7 +685,7 @@ PAGES = [
     ("index.html", "Verbieten reicht nicht – Handy weg, und dann? | Buch von Sebastian Klatt",
      "Der Wegweiser für Eltern und Lehrkräfte von Grundschulkindern: was Kinder wirklich mit "
      "Medien tun, was Handyverbote leisten und zwölf Projekte für Schule und Zuhause. "
-     "Jetzt als E-Book.", START, 0, "/", BOOK_LD),
+     "Als Taschenbuch und E-Book.", START, 0, "/", BOOK_LD),
     ("material/index.html", "Material und Kopiervorlagen | Verbieten reicht nicht",
      "Mediennutzungsvertrag, Klassenchat-Regeln und Elternbrief zur Handyregel: drei "
      "Kopiervorlagen aus dem Buch, kostenlos als PDF.", MATERIAL, 1, "/material/"),
