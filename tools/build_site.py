@@ -67,7 +67,7 @@ MAIL = ('<a href="mailto:kontakt@verbietenreichtnicht.de">'
 PREIS_EB = "19,95 €"
 # Kein Platzhalter-Markup: dieser Wert landet in einem href-Attribut.
 AMAZON = "https://www.amazon.de/dp/B0HSJPJ6L2"
-PREIS_TB = "21,35 €"
+PREIS_TB = "19,90 €"
 AMAZON_EB = "https://www.amazon.de/dp/B0HSCFY8J3"
 REVIEW = AMAZON_EB + "#customerReviews"
 FEEDBACK = "mailto:kontakt@verbietenreichtnicht.de?subject=R%C3%BCckmeldung%20zum%20Buch"
@@ -90,7 +90,7 @@ BOOK_LD = '<script type="application/ld+json">' + _json.dumps({
                     "availability": "https://schema.org/InStock", "url": AMAZON_EB}},
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9798165446795",
          "numberOfPages": 200, "url": AMAZON,
-         "offers": {"@type": "Offer", "price": "21.35", "priceCurrency": "EUR",
+         "offers": {"@type": "Offer", "price": "19.90", "priceCurrency": "EUR",
                     "availability": "https://schema.org/InStock", "url": AMAZON}},
     ],
 }, ensure_ascii=False) + '</script>\n'
